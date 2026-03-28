@@ -7,9 +7,9 @@
 set -e
 
 # ─── Configuration ────────────────────────────────────────────────────────────
-USERNAME="admin"                          # Pi username
+USERNAME="your_username"                          # Pi username
 SATELLITE_NAME="RPI Voice Satellite"     # Name shown in Home Assistant
-SNAPCLIENT_HOST="192.168.0.10"           # Your Snapserver/HA IP
+SNAPCLIENT_HOST="192.168.x.x"           # Your Snapserver/HA IP
 DUCK_VOLUME="50%"                        # Music volume when ducked (wake word)
 LED_BRIGHTNESS="31"                      # LED brightness 1-31
 WAKE_WORD="ok_nabu"                      # Wake word model name

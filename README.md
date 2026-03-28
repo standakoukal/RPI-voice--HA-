@@ -35,9 +35,9 @@ Includes local wake word detection, LED feedback, mute button, wake/done chimes,
 1. Copy `setup.sh` to your Pi
 2. Edit the variables at the top of the script:
    ```bash
-   USERNAME="admin"                    # your Pi username
+   USERNAME="your_username"                    # your Pi username
    SATELLITE_NAME="RPI Voice Satellite" # name shown in Home Assistant
-   SNAPCLIENT_HOST="192.168.0.10"      # your Snapserver/HA IP
+   SNAPCLIENT_HOST="192.168.x.x"      # your Snapserver/HA IP
    DUCK_VOLUME="50%"                   # music volume when ducked
    LED_BRIGHTNESS="31"                 # LED brightness 1-31
    WAKE_WORD="ok_nabu"                 # wake word model name
@@ -151,8 +151,8 @@ Description=2Mic LEDs
 
 [Service]
 Type=simple
-ExecStart=/home/admin/wyoming-satellite/examples/.venv/bin/python3 2mic_service.py --uri 'tcp://127.0.0.1:10500'
-WorkingDirectory=/home/admin/wyoming-satellite/examples
+ExecStart=/home/your_username/wyoming-satellite/examples/.venv/bin/python3 2mic_service.py --uri 'tcp://127.0.0.1:10500'
+WorkingDirectory=/home/your_username/wyoming-satellite/examples
 Restart=always
 RestartSec=1
 
@@ -194,7 +194,7 @@ set-default-source alsa_input.platform-soc_sound.stereo-fallback
 
 Add users to the `pulse-access` group:
 ```bash
-sudo adduser admin pulse-access
+sudo adduser your_username pulse-access
 sudo adduser _snapclient pulse-access
 ```
 
@@ -246,7 +246,7 @@ sudo nano /etc/default/snapclient
 ```
 
 ```
-SNAPCLIENT_OPTS="--host 192.168.0.10 --player pulse --sampleformat 44100:16:*"
+SNAPCLIENT_OPTS="--host 192.168.x.x --player pulse --sampleformat 44100:16:*"
 PULSE_SERVER=unix:/run/pulse/native
 ```
 
@@ -273,9 +273,9 @@ After=network.target
 
 [Service]
 Type=simple
-User=admin
-WorkingDirectory=/home/admin/wyoming-openwakeword
-ExecStart=/home/admin/wyoming-openwakeword/.venv/bin/python3 -m wyoming_openwakeword \
+User=your_username
+WorkingDirectory=/home/your_username/wyoming-openwakeword
+ExecStart=/home/your_username/wyoming-openwakeword/.venv/bin/python3 -m wyoming_openwakeword \
   --uri tcp://127.0.0.1:10400 \
   --preload-model "ok_nabu"
 Restart=always
@@ -299,21 +299,21 @@ Requires=2mic_leds.service wyoming-openwakeword.service
 
 [Service]
 Type=simple
-User=admin
-WorkingDirectory=/home/admin/wyoming-satellite
+User=your_username
+WorkingDirectory=/home/your_username/wyoming-satellite
 Environment=PULSE_SERVER=unix:/run/pulse/native
-ExecStart=/home/admin/wyoming-satellite/.venv/bin/python3 -m wyoming_satellite \
+ExecStart=/home/your_username/wyoming-satellite/.venv/bin/python3 -m wyoming_satellite \
   --name "RPI Voice Satellite" \
   --uri tcp://0.0.0.0:10700 \
   --mic-command "arecord -D pulse -r 16000 -c 1 -f S16_LE -t raw" \
   --snd-command "aplay -D pulse -r 22050 -c 1 -f S16_LE -t raw" \
   --wake-uri tcp://127.0.0.1:10400 \
   --wake-word-name "ok_nabu" \
-  --awake-wav "/home/admin/wyoming-satellite/sounds/awake.wav" \
-  --done-wav "/home/admin/wyoming-satellite/sounds/done.wav" \
+  --awake-wav "/home/your_username/wyoming-satellite/sounds/awake.wav" \
+  --done-wav "/home/your_username/wyoming-satellite/sounds/done.wav" \
   --event-uri tcp://127.0.0.1:10500 \
-  --detection-command "/home/admin/wyoming-satellite/duck.sh" \
-  --tts-played-command "/home/admin/wyoming-satellite/unduck.sh"
+  --detection-command "/home/your_username/wyoming-satellite/duck.sh" \
+  --tts-played-command "/home/your_username/wyoming-satellite/unduck.sh"
 Restart=always
 RestartSec=5
 
